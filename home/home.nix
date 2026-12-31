@@ -47,7 +47,7 @@
       btop.enable = true;
     };
     desktop = {
-      #firefox.enable = true;
+      firefox.enable = true;
       kitty.enable = true;
       #mangohud.enable = true;
       yazi.enable = true;
@@ -101,7 +101,16 @@
 
   stylix.polarity = "dark";
 
-  stylix.targets.firefox.profileNames = ["m"];
+  stylix.targets.firefox = {
+    enable = true;
+    profileNames = ["m"];
+    fonts.override = {
+      sizes = {
+        applications = 12; # Default is 12
+        desktop = 10;      # Default is 10
+      };
+    };
+  };
 
   #wayland.windowManager.hyprland.settings.general."col.active_border" = lib.mkForce "rgba(ca9ee6ff) rgba(f2d5cfff) 45deg";
   #wayland.windowManager.hyprland.settings.general."col.inactive_border" = lib.mkForce "rgba(b4befecc) rgba(6c7086cc) 45deg";
